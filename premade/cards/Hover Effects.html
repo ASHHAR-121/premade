@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive Product Cards</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f6f6;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            padding: 10px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            transition: 0.4s;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.04);
+            box-shadow: 0 35px 45px rgba(0,0,0,0.25);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+            transition: 0.4s;
+        }
+
+        .card:hover img {
+            transform: scale(1.1);
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .rating i {
+            color: #ddd;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #3498db;
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            cursor: pointer;
+            border: none;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .btn:hover {
+            background: red;
+            transform: scale(1.1);
+            transition: 1s;
+            font-weight: 700;
+        }
+
+        .card:hover .price,
+        .card:hover .btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile*/
+        @media(max-width: 480px) {
+            .card {
+                padding: 15px;
+            }
+            .title {
+                font-size: 16px;
+            }
+            .price {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <img src="" alt="Product img">
+        <h3 class="title">Productname</h3>
+        <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+        </div>
+        <div class="price">$price</div>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src=""alt="Product img">
+        <h3 class="title">Productname</h3>
+        <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+            <i class="fa-regular fa-star"></i>
+        </div>
+        <div class="price">$price</div>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src=""alt="Product img">
+        <h3 class="title">Productname</h3>
+        <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+        </div>
+        <div class="price">$price</div>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="" alt="Product img">
+        <h3 class="title">Productname</h3>
+        <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+        </div>
+        <div class="price">$price</div>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src=""alt="Product img">
+        <h3 class="title">Productname</h3>
+        <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+        </div>
+        <div class="price">$price</div>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src=""alt="Product img">
+        <h3 class="title">Productname</h3>
+        <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+            <i class="fa-regular fa-star"></i>
+        </div>
+        <div class="price">$price</div>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src=""alt="Product img">
+        <h3 class="title">Productname</h3>
+        <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+        </div>
+        <div class="price">$price</div>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src=""alt="Product img">
+        <h3 class="title">Productname</h3>
+        <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+        </div>
+        <div class="price">$price</div>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src=""alt="Product img">
+        <h3 class="title">Productname</h3>
+        <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+        </div>
+        <div class="price">$price</div>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="" alt="Product img">
+        <h3 class="title">Productname</h3>
+        <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+            <i class="fa-regular fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+        </div>
+        <div class="price">$price</div>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src=""alt="Product img">
+        <h3 class="title">Productname</h3>
+        <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+        </div>
+        <div class="price">$price</div>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src=""alt="Product img">
+        <h3 class="title">Productname</h3>
+        <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+            <i class="fa-regular fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+        </div>
+        <div class="price">$price</div>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+</div>
+
+<script>
+    const cards = document.querySelectorAll('.card');
+
+    cards.forEach(card => {
+        const stars = card.querySelectorAll('.rating i');
+
+        card.addEventListener('mouseenter', () => {
+            stars.forEach((star, index) => {
+                setTimeout(() => {
+                    star.style.color = "#f1c40f";
+                }, index * 100);
+            });
+        });
+
+        card.addEventListener('mouseleave', () => {
+            stars.forEach(star => {
+                star.style.color = "#ddd";
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

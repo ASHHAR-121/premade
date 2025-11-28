@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Navbar with Search</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    * {
+      margin:0;
+    padding:0;
+    box-sizing:border-box;
+    }
+    body { 
+      font-family: Arial,
+      sans-serif; 
+      
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: pink;
+      color: #fff;
+      padding: 10px 20px;
+      position: relative;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 20px; 
+      
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .nav-links a:hover {
+      color: #ddd;
+      }
+
+    .search {
+      position: relative;
+      width: 30px;
+      transition: width 0.3s;
+      overflow: hidden;
+    }
+    .search input {
+      width: 100%;
+      padding: 5px 30px 5px 10px;
+      border-radius: 20px;
+      border: none;
+      outline: none;
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    
+    .search.expanded {
+      width: 200px; 
+      
+    }
+    
+    .search.expanded input {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    #searchBtn {
+      color: white;
+    }
+    
+    .search .icon {
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    
+    .hamburger {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: white;
+    }
+   
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: pink;
+      position: absolute;
+      top: 60px;
+      right: 0;
+      width: 100%;
+    }
+    .mobile-menu a {
+      padding: 10px 20px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      text-decoration: none;
+    }
+    .mobile-menu a:hover {
+      background: rgba(255,255,255,0.1);
+      }
+
+    @media(max-width: 768px) {
+      .nav-links { 
+        display: none; 
+        
+      }
+      .hamburger { 
+        display: block; 
+        
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">MyBrand</div>
+
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <div class="search" id="search">
+      <input type="text" placeholder="Search...">
+      <i class="fa fa-search icon" id="searchBtn"></i>
+    </div>
+
+    <button class="hamburger" id="hamburger">
+      <i class="fa fa-bars"></i>
+    </button>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <script>
+    const search = document.getElementById('search');
+    const searchBtn = document.getElementById('searchBtn');
+    const searchInput = search.querySelector('input');
+
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    searchBtn.addEventListener('click', () => {
+      search.classList.toggle('expanded');
+      if(search.classList.contains('expanded')) {
+        searchInput.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if(!search.contains(e.target)) {
+        search.classList.remove('expanded');
+      }
+    });
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.style.display = mobileMenu.style.display === 'flex' ? 'none' : 'flex';
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.style.display = 'none';
+      });
+    });
+  </script>
+
+</body>
+</html>
